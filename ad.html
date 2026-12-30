@@ -7,10 +7,16 @@
 <h2 id="t">5</h2>
 <script>
 let n = 5;
-const s = new URLSearchParams(location.search).get("s");
+const q = new URLSearchParams(location.search);
+const s = q.get("s");
+const b = q.get("b");
 const timer = setInterval(() => {
   document.getElementById("t").textContent = --n;
-  if (n <= 0) { clearInterval(timer); Telegram.WebApp.sendData(JSON.stringify({s})); }
+  if (n <= 0) {
+    clearInterval(timer);
+    Telegram.WebApp.openTelegramLink("https://t.me/" + b + "?start=v" + s);
+    setTimeout(() => Telegram.WebApp.close(), 300);
+  }
 }, 1000);
 </script>
 </body>

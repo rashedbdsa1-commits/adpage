@@ -5,18 +5,18 @@
 <body style="font-family:sans-serif;text-align:center;padding:30px;background:#fff;color:#000">
 <div id="ad">[Ekhane tomar ad network er code boshabe]</div>
 <h2 id="t">5</h2>
+<button id="go" style="display:none;font-size:22px;padding:14px 28px">📥 ভিডিও নিন</button>
 <script>
 let n = 5;
 const q = new URLSearchParams(location.search);
-const s = q.get("s");
-const b = q.get("b");
+const go = document.getElementById("go");
 const timer = setInterval(() => {
   document.getElementById("t").textContent = --n;
-  if (n <= 0) {
-    clearInterval(timer);
-    Telegram.WebApp.openTelegramLink("https://t.me/" + b + "?start=v" + s);
-    setTimeout(() => Telegram.WebApp.close(), 300);
-  }
+  if (n <= 0) { clearInterval(timer); go.style.display = "inline-block"; }
 }, 1000);
+go.onclick = () => {
+  Telegram.WebApp.openTelegramLink("https://t.me/" + q.get("b") + "?start=v" + q.get("s"));
+  setTimeout(() => Telegram.WebApp.close(), 1500);
+};
 </script>
 </body>

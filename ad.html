@@ -7,30 +7,33 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body style="font-family:sans-serif;text-align:center;padding:40px;background:#fff;color:#000">
-<h3 id="t">ভিডিও পেতে অ্যাডটা দেখো</h3>
-<button id="go" style="font-size:22px;padding:14px 28px">▶️ অ্যাড দেখুন</button>
+<h3 id="t">অ্যাড আসছে…</h3>
+<button id="go" style="display:none;font-size:22px;padding:14px 28px">আবার চেষ্টা করো</button>
 <script>
 const q = new URLSearchParams(location.search);
-const go = document.getElementById("go");
 const t = document.getElementById("t");
-let done = false;
-go.onclick = () => {
-  if (done) {
-    Telegram.WebApp.openTelegramLink("https://t.me/" + q.get("b") + "?start=v" + q.get("s"));
-    setTimeout(() => Telegram.WebApp.close(), 1500);
-    return;
-  }
-  go.disabled = true;
-  show_12618388().then(() => {
-    done = true;
-    go.disabled = false;
-    t.textContent = "ধন্যবাদ!";
-    go.textContent = "📥 ভিডিও নিন";
-  }).catch(() => {
-    go.disabled = false;
-    t.textContent = "অ্যাড আসেনি, আবার চাপ দাও";
-  });
-};
+const go = document.getElementById("go");
+let start;
+function send() {
+  t.textContent = "ভিডিও পাঠানো হচ্ছে…";
+  Telegram.WebApp.openTelegramLink("https://t.me/" + q.get("b") + "?start=v" + q.get("s"));
+  setTimeout(() => Telegram.WebApp.close(), 1500);
+}
+function fail() {
+  t.textContent = "অ্যাড আসেনি";
+  go.style.display = "inline-block";
+}
+function showAd() {
+  go.style.display = "none";
+  start = Date.now();
+  try {
+    show_12618388().then(() => {
+      setTimeout(send, Math.max(0, 15000 - (Date.now() - start)));
+    }).catch(fail);
+  } catch (e) { fail(); }
+}
+go.onclick = showAd;
+window.onload = showAd;
 </script>
 </body>
 </html>
